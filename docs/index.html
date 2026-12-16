@@ -1,89 +1,97 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>vyakarana · The key grammar every Vayu terminal tool shares: vim modes, Space as the leader, a which-key box, the help sheet and the palette, as a Go module for Bubble Tea.</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vyakarana: The key grammar every Vayu terminal tool shares: vim modes, Space as the leader, a which-key box, the help sheet and the palette, as a Go module for Bubble Tea.</title>
 <meta name="description" content="The key grammar every Vayu terminal tool shares: vim modes, Space as the leader, a which-key box, the help sheet and the palette, as a Go module for Bubble Tea.">
-<meta property="og:title" content="vyakarana · The key grammar every Vayu terminal tool shares: vim modes, Space as the leader, a which-key box, the help sheet and the palette, as a Go module for Bubble Tea.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="vyakarana: The key grammar every Vayu terminal tool shares: vim modes, Space as the leader, a which-key box, the help sheet and the palette, as a Go module for Bubble Tea.">
 <meta property="og:description" content="The key grammar every Vayu terminal tool shares: vim modes, Space as the leader, a which-key box, the help sheet and the palette, as a Go module for Bubble Tea.">
-<meta name="theme-color" content="#0e0f11">
+<meta property="og:image" content="https://vyakarana.theyashsawarkar.dev/assets/tour/poster.webp">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
-<style>:root{--tool:#f6e1d8}.backdrop:before{background-image:url("assets/screenshots/leader.png")}</style>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/tiro-vayu.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* the page waits, hidden, for its fonts (home.js then adds "ready"); if that never comes, show it anyway */
+document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("ready")},2500)</script>
+<link rel="stylesheet" href="assets/home.css">
+<script src="assets/home.js" defer></script>
 </head>
-<body class="home">
-<div class="backdrop" aria-hidden="true"></div>
-<header class="top"><div class="in">
-<a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span>vyakarana <small>व्याकरण</small></span></a>
-<nav><a href="index.html" class="on">Overview</a><a href="changelog.html" class="">Changelog</a><a href="adr/index.html" class=" hide">Decisions</a><a class="gh" href="https://github.com/Theyashsawarkar/vyakarana">GitHub</a></nav></div></header>
+<body id="top">
+<canvas class="breeze" aria-hidden="true"></canvas>
 <header class="hero">
-<img class="logo" src="assets/logo.svg" alt="vyakarana logo" width="104" height="104">
-<h1>vyakarana</h1>
-<div class="sa"><b lang="sa">व्याकरण</b> <i>“grammar”</i> · key grammar</div>
-<p class="lead">The key grammar every Vayu terminal tool shares: vim modes, Space as the leader, a which-key box, the help sheet and the palette, as a Go module for Bubble Tea.</p>
-<figure class="shloka"><p lang="sa">येनाक्षरसमाम्नायमधिगम्य महेश्वरात् ।<br>कृत्स्नं व्याकरणं प्रोक्तं तस्मै पाणिनये नमः ॥</p><figcaption>Salutation to Pāṇini, who received the list of sounds from Maheśvara and set out the whole of grammar. <cite>Pāṇinīya Śikṣā 57 (as numbered on sanskritdocuments.org)</cite></figcaption></figure>
-<div class="cta"><a class="btn primary" href="https://github.com/Theyashsawarkar/vyakarana#install">Install</a><a class="btn" href="https://github.com/Theyashsawarkar/vyakarana">Source on GitHub</a><a class="btn" href="changelog.html">What's new in v0.2.0</a></div>
-<div class="meta"><span><b>v0.2.0</b> latest</span><span><b>2</b> releases</span><span><b>1</b> decision recorded</span><span><b>MIT</b> license</span></div>
+  <a class="brand" href="#top" aria-label="vyakarana"><img class="logo tile" src="assets/logo.svg" alt="" width="76" height="76"><span aria-hidden="true">vyakarana</span></a>
+  <h1 class="verse long" lang="sa"><span class="sr-only" lang="en">vyakarana. </span><span class="l1">येनाक्षरसमाम्नायमधिगम्य महेश्वरात् ।</span><span class="l2">कृत्स्नं व्याकरणं प्रोक्तं तस्मै पाणिनये नमः ॥</span></h1>
+  <p class="gloss">Salutation to Pāṇini, who received the list of sounds from Maheśvara and set out the whole of grammar.<cite>Pāṇinīya Śikṣā 57 (as numbered on sanskritdocuments.org)</cite></p>
+  <div class="hero-row">
+    <div class="pitch">
+      <p class="lead">One key grammar for every terminal tool.</p>
+      <p class="more">vyākaraṇa is the key grammar Vayu's terminal tools share: vim modes, Space as the leader, a which-key box, a help sheet and a palette, as a Go module for Bubble Tea. pattan, nauka, vaikhari and darshan use it.</p>
+      <div class="cta"><a class="btn primary" href="#install">Install vyakarana</a><a class="btn" href="#features">See what it does</a></div>
+    </div>
+    <figure class="video still" id="tour"><img src="assets/screenshots/leader.png" alt="vyakarana: The key grammar every Vayu terminal tool shares: vim modes, Space as the leader, a which-key box, the help sheet and the palette, as a Go module for Bubble Tea." loading="eager"></figure>
+  </div>
 </header>
-<figure class="shot"><img src="assets/screenshots/leader.png" alt="vaikhari's Queue with vyakarana's which-key box open after Space: the groups that can follow, t tabs, r reload, e edit, y copy, p post, comma settings, ? every key, q quit, o open, d delete" fetchpriority="high"></figure>
-<div class="wrap"><aside class="toc"><b>On this page</b><a class="l2" href="#the-grammar">The grammar</a><a class="l2" href="#packages">Packages</a><a class="l2" href="#using-it">Using it</a><a class="l2" href="#license">License</a></aside><article>
-<h1 id="vyakarana"><a class="anchor" href="#vyakarana">#</a>vyakarana</h1>
-<p><strong>vyākaraṇa</strong> (व्याकरण) is Sanskrit for <em>grammar</em>, literally "taking apart, setting out". This module is the key grammar every Vayu terminal tool shares, so that knowing one tool's keys means knowing the next one's.</p>
-<p>It is a Go module for <a href="https://github.com/charmbracelet/bubbletea">Bubble Tea</a> screens: the tools that use it are <a href="https://github.com/Theyashsawarkar/pattan">pattan</a>, <a href="https://github.com/Theyashsawarkar/nauka">nauka</a>, <a href="https://github.com/Theyashsawarkar/vaikhari">vaikhari</a> and <a href="https://github.com/Theyashsawarkar/darshan">darshan</a>.</p>
-<p align="center">
-  <img alt="The help sheet (Space ?): every key of the view, grouped by where it works, the Space sequences beside the direct keys" src="assets/screenshots/help.png" width="49%">
-  <img alt="The palette (Space Space): every action of the view, searched, with its keys on the right" src="assets/screenshots/palette.png" width="49%">
-</p>
-<p align="center"><sub>In vaikhari's demo mode: made-up accounts and posts.</sub></p>
-<h2 id="the-grammar"><a class="anchor" href="#the-grammar">#</a>The grammar</h2>
-<ul><li><strong>Modes.</strong> NORMAL: keys are commands and typing changes nothing (forms open read-only). INSERT: typing goes into the field; <code>Esc</code> goes back to NORMAL; in a one-line search, <code>Ctrl+j</code> / <code>Ctrl+k</code> still move the list. VISUAL marks many rows, COMMAND is the <code>:</code> line, where a tool has them.</li><li><strong>Direct keys</strong> (NORMAL): <code>j</code> / <code>k</code> move (<code>5j</code> repeats), <code>g g</code> / <code>G</code> the first / last (<code>5gg</code> the fifth), <code>Ctrl+d</code> / <code>Ctrl+u</code> half a page, <code>H</code> / <code>L</code> the previous / next tab, <code>/</code> searches, <code>Enter</code> does the main thing, <code>o</code> opens, <code>y</code> copies, <code>dd</code> deletes, <code>r</code> refreshes, <code>?</code> shows every key, <code>q</code> quits, <code>Esc</code> goes back one step.</li><li><strong><code>Space</code> is the leader.</strong> After it, the next letter is a group named by the first letter of a verb or a noun; the letter after that is the thing. A box lists what can follow 300 ms after <code>Space</code> (a fast typist never sees it); a sequence never times out, <code>Esc</code> cancels it, <code>Backspace</code> goes up a level. These groups mean the same in every tool, and a tool may leave one empty but never use its letter for anything else:</li></ul>
-<div class="table"><table><thead><tr><th>Keys</th><th>Group</th></tr></thead><tbody><tr><td><code>Space Space</code></td><td>the palette: every action of this view, searched</td></tr><tr><td><code>Space ?</code></td><td>every key of this view</td></tr><tr><td><code>Space q</code></td><td>close</td></tr><tr><td><code>Space t</code></td><td>tabs</td></tr><tr><td><code>Space u</code></td><td>toggles: <code>u f</code> fullscreen, <code>u p</code> preview, <code>u h</code> hidden, <code>u s</code> secrets</td></tr><tr><td><code>Space y</code></td><td>copy</td></tr><tr><td><code>Space f</code></td><td>find and filter</td></tr><tr><td><code>Space s</code></td><td>sort</td></tr><tr><td><code>Space r</code></td><td>refresh</td></tr><tr><td><code>Space a</code></td><td>add, new</td></tr><tr><td><code>Space d</code></td><td>delete (always asks first)</td></tr><tr><td><code>Space e</code></td><td>edit</td></tr><tr><td><code>Space o</code></td><td>open outside: <code>o b</code> browser, <code>o e</code> $EDITOR, <code>o t</code> terminal</td></tr><tr><td><code>Space g</code></td><td>go to a place</td></tr><tr><td><code>Space m</code></td><td>mark: star, pin, read</td></tr><tr><td><code>Space ,</code></td><td>settings</td></tr><tr><td><code>Space k</code></td><td>ask the AI</td></tr></tbody></table></div>
-<p>The letters <code>b c h i j l n p v w x z</code> are free for a tool's own nouns (<code>Space c</code> a container in nauka, <code>Space p</code> a post in vaikhari).</p>
-<ul><li><strong>Safe.</strong> Anything that can't be undone asks first, and only <code>y</code> says yes: <code>Enter</code> doesn't, so a second <code>Enter</code> can't delete. A key that moved says where it went (<code>t moved to Space a t</code>) instead of doing nothing.</li></ul>
-<h2 id="packages"><a class="anchor" href="#packages">#</a>Packages</h2>
-<div class="table"><table><thead><tr><th>Package</th><th>What it is</th></tr></thead><tbody><tr><td><code>keymap</code></td><td><code>Binding</code> (keys, action, verb-first description, view, modes), <code>Keymap</code>, the <code>Engine</code> (counts, sequences, the leader), the reserved groups, the help sheet's sections, and generators for Vayu's keybinding search (<code>scripts/keybindings</code>, scope <code>&lt;tool&gt; &lt;view&gt;:&lt;mode&gt;</code>) and the README's key tables</td></tr><tr><td><code>mode</code></td><td>NORMAL, INSERT, VISUAL, COMMAND</td></tr><tr><td><code>popup</code></td><td>the which-key box (<code>WhichAfter</code>, <code>WhichKey</code>), the help sheet (<code>Help</code>), the palette (<code>Palette</code>), the confirm (<code>Confirm</code>, <code>y</code> only), the tmux popup's own key (<code>IsPopupKey</code>), <code>Keys</code> (splits keys typed fast into one at a time)</td></tr><tr><td><code>ui</code></td><td>the drawing kit: rounded boxes, tabs, key caps, footer, table, colours from <a href="https://github.com/Theyashsawarkar/varna">varna</a>'s theme</td></tr><tr><td><code>text</code></td><td>kitty's row and column diacritics, for image placeholders</td></tr><tr><td><code>keymaptest</code></td><td>test helpers: <code>VerbFirst</code>, <code>Reserved</code>, <code>NoPrefixClash</code>, <code>NoDuplicate</code>, <code>All</code>, <code>FileUpToDate</code>, <code>SectionUpToDate</code></td></tr></tbody></table></div>
-<h2 id="using-it"><a class="anchor" href="#using-it">#</a>Using it</h2>
-<p>A tool keeps its keys as data and switches on the action names the engine gives back (Bubble Tea models are values, so a binding names its action instead of holding a closure over a stale copy):</p>
-<pre class="code" data-lang="go"><code>var Keys = keymap.New(&quot;pattan&quot;,
-	keymap.Common{Noun: &quot;port&quot;, Tabs: true, Search: &quot;Search the ports&quot;, Refresh: &quot;Rescan the ports&quot;}.Binds(),
-	[]keymap.Binding{
-		{Seq: &quot;d d&quot;, Alt: []string{&quot;Space d s&quot;}, Act: &quot;stop&quot;, Desc: &quot;Stop the server (asks first)&quot;, Where: &quot;ports&quot;},
-		{Seq: &quot;Space a t&quot;, Act: &quot;share&quot;, Desc: &quot;Start a tunnel to the port&quot;, Where: &quot;ports&quot;},
-		{Seq: &quot;t&quot;, Moved: &quot;Space a t&quot;, Where: &quot;ports&quot;},
-	}).Where(&quot;ports&quot;, &quot;On a port&quot;)
 
-// in the model
-r := m.eng.Feed(msg.String(), m.where()) // per key of popup.Keys(msg)
-switch {
-case !r.Handled: // INSERT: the key is the text field&#x27;s
-case r.Pending:
-	return m, popup.WhichAfter(r.Gen)
-case r.Message() != &quot;&quot;:
-	m.say(r.Message())
-case r.Act != &quot;&quot;:
-	return m.run(r.Act, r.Count, r.Counted)
-}</code></pre>
-<p>and in its tests:</p>
-<pre class="code" data-lang="go"><code>func TestKeys(t *testing.T) {
-	keymaptest.All(t, Keys)
-	keymaptest.FileUpToDate(t, &quot;../../scripts/keybindings&quot;, Keys.KeybindingsFile(&quot;Tmux&quot;, &quot;go test ./internal/tui -update&quot;), *update)
-	keymaptest.SectionUpToDate(t, &quot;../../README.md&quot;, Keys.Markdown(), *update)
-}</code></pre>
-<h2 id="license"><a class="anchor" href="#license">#</a>License</h2>
-<p>MIT</p>
-</article></div>
-<footer><div class="in glass"><div class=""><h4>Desktop</h4><div class="list"><a href="https://vayu.theyashsawarkar.dev/" class="">vayu <span>the keyboard-driven Wayland desktop</span></a></div></div><div class="g2"><h4>Apps</h4><div class="list"><a href="https://kosha.theyashsawarkar.dev/" class="">kosha <span>package manager</span></a><a href="https://nada.theyashsawarkar.dev/" class="">nada <span>music player</span></a><a href="https://drishya.theyashsawarkar.dev/" class="">drishya <span>video player</span></a><a href="https://darshan.theyashsawarkar.dev/" class="">darshan <span>document viewer</span></a><a href="https://sangam.theyashsawarkar.dev/" class="">sangam <span>pull requests in the terminal</span></a><a href="https://narada.theyashsawarkar.dev/" class="">narada <span>mail and chat in the terminal</span></a><a href="https://pattan.theyashsawarkar.dev/" class="">pattan <span>ports and tunnels</span></a><a href="https://nauka.theyashsawarkar.dev/" class="">nauka <span>Docker in the terminal</span></a><a href="https://vaikhari.theyashsawarkar.dev/" class="">vaikhari <span>posts to X and LinkedIn</span></a><a href="https://dvarapala.theyashsawarkar.dev/" class="">dvarapala <span>commands for AI agents, approved</span></a><a href="https://pramana.theyashsawarkar.dev/" class="">pramana <span>password prompts</span></a><a href="https://vesha.theyashsawarkar.dev/" class="">vesha <span>Claude Code accounts</span></a><a href="https://vishvakarma.theyashsawarkar.dev/" class="">vishvakarma <span>skills for every AI agent</span></a><a href="https://sutradhar.theyashsawarkar.dev/" class="">sutradhar <span>browser hands for AI agents</span></a><a href="https://pranali.theyashsawarkar.dev/" class="">pranali <span>one pipe from agents to tools</span></a><a href="https://ekatva.theyashsawarkar.dev/" class="">ekatva <span>phone and laptop, linked</span></a><a href="https://vagdevi.theyashsawarkar.dev/" class="">vagdevi <span>book reader for Android</span></a><a href="https://varna.theyashsawarkar.dev/" class="">varna <span>theme engine</span></a><a href="https://vinyasa.theyashsawarkar.dev/" class="">vinyasa <span>settings</span></a><a href="https://vyakarana.theyashsawarkar.dev/" class="me" aria-current="page">vyakarana <span>key grammar</span></a></div></div><div class=""><h4>Vyom</h4><div class="list"><a href="https://vyom.theyashsawarkar.dev/" class="">vyom <span>panels runtime</span></a></div></div><div class="g2"><h4>Vyom tools</h4><div class="list"><a href="https://dvara.theyashsawarkar.dev/" class="">dvara <span>apps</span></a><a href="https://ganit.theyashsawarkar.dev/" class="">ganit <span>calculator</span></a><a href="https://smriti.theyashsawarkar.dev/" class="">smriti <span>clipboard</span></a><a href="https://bhava.theyashsawarkar.dev/" class="">bhava <span>emoji</span></a><a href="https://tarang.theyashsawarkar.dev/" class="">tarang <span>Wi‑Fi</span></a><a href="https://setu.theyashsawarkar.dev/" class="">setu <span>Bluetooth</span></a><a href="https://doot.theyashsawarkar.dev/" class="">doot <span>phone</span></a><a href="https://patra.theyashsawarkar.dev/" class="">patra <span>Docker</span></a><a href="https://akashvani.theyashsawarkar.dev/" class="">akashvani <span>notifications</span></a><a href="https://raga.theyashsawarkar.dev/" class="">raga <span>YouTube</span></a><a href="https://mudra.theyashsawarkar.dev/" class="">mudra <span>keybindings</span></a><a href="https://urja.theyashsawarkar.dev/" class="">urja <span>battery</span></a><a href="https://vishram.theyashsawarkar.dev/" class="">vishram <span>power menu</span></a><a href="https://kendra.theyashsawarkar.dev/" class="">kendra <span>quick settings</span></a><a href="https://darpana.theyashsawarkar.dev/" class="">darpana <span>phone, mirrored</span></a></div></div></div>
-<div class="bottom"><span>vyakarana is free software under the MIT license.</span><a href="https://github.com/Theyashsawarkar/vyakarana">Source</a><a href="https://github.com/Theyashsawarkar/vyakarana/issues">Report a problem</a><a href="changelog.html">Changelog</a><span>Part of <a href="https://vayu.theyashsawarkar.dev/">Vayu</a>.</span></div></footer>
-<script>
-document.querySelectorAll('pre.code').forEach(p=>{const b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Copy';
-b.onclick=()=>{navigator.clipboard.writeText(p.querySelector('code').innerText).then(()=>{b.textContent='Copied';b.classList.add('done');setTimeout(()=>{b.textContent='Copy';b.classList.remove('done')},1400)})};p.appendChild(b)});
-const links=[...document.querySelectorAll('.toc a')];if(links.length){const hs=links.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean);
-const on=()=>{let cur=hs[0];for(const h of hs){if(h.getBoundingClientRect().top<120)cur=h}links.forEach(a=>a.classList.toggle('on',cur&&a.hash==='#'+cur.id))};
-addEventListener('scroll',on,{passive:true});on()}
-</script>
+<main class="wrap">
+  <section id="why" class="block" aria-labelledby="why-h">
+    <div class="head"><h2 id="why-h">Made to stay out of your way</h2><p>What vyakarana is built around.</p></div>
+    <div class="ideas glass"><div class="idea"><span class="orb" aria-hidden="true"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/></svg></span><h3>Learn it once</h3><p>The same keys mean the same thing in every tool.</p></div><div class="idea"><span class="orb" aria-hidden="true"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Which-key</h3><p>Press Space and a box shows what comes next.</p></div><div class="idea"><span class="orb" aria-hidden="true"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0Z"/><path d="M12 16.5V21"/></svg></span><h3>A Go module</h3><p>Add it to any Bubble Tea app.</p></div></div>
+  </section>
+  
+  <section id="install" class="block" aria-labelledby="install-h">
+    <div class="head"><h2 id="install-h">Install vyakarana</h2><p>One line with kosha, or by hand from the repository.</p></div>
+    <div class="chan" role="radiogroup" aria-label="How to install" data-repo="Theyashsawarkar/vyakarana">
+      <button class="ch glass" type="button" role="radio" aria-checked="true" data-cmd="kosha install vyakarana">
+        <span class="top"><span class="dot" aria-hidden="true"></span><span class="name">With kosha</span><span class="ver" data-ver="stable"></span></span>
+        <span class="what">Vayu's package manager: the newest release, its dependencies, and updates with <code>kosha update</code>.</span>
+        <span class="tag good">The easy way</span></button>
+      <button class="ch glass" type="button" role="radio" aria-checked="false" tabindex="-1" data-cmd="git clone https://github.com/Theyashsawarkar/vyakarana">
+        <span class="top"><span class="dot" aria-hidden="true"></span><span class="name">By hand</span><span class="ver">main</span></span>
+        <span class="what">Straight from the repository, without kosha. The guide has every step.</span>
+        <span class="tag wait">You keep it updated</span></button>
+    </div>
+    <pre class="snippet"><code id="install-cmd">kosha install vyakarana</code><button class="copy" type="button">Copy</button></pre>
+    <div class="checks">
+      
+      <div><h3>It does</h3><p class="row"><i class="ok" aria-hidden="true">✓</i><span>Installs the newest release of vyakarana</span></p><p class="row"><i class="ok" aria-hidden="true">✓</i><span>Brings what it depends on</span></p><p class="row"><i class="ok" aria-hidden="true">✓</i><span><code>kosha update</code> keeps it current; <code>kosha remove</code> takes it away</span></p></div>
+      <div><h3>If something fails</h3>
+        <p class="row"><i class="look" aria-hidden="true">!</i><span><code>kosha doctor</code> says what's wrong</span></p>
+        <p class="row"><i class="look" aria-hidden="true">!</i><span><a href="https://github.com/Theyashsawarkar/vyakarana/issues">Troubleshooting</a> lists known problems</span></p>
+        <p class="row"><i class="look" aria-hidden="true">!</i><span><a href="https://github.com/Theyashsawarkar/vyakarana/issues">Report a problem</a> on GitHub</span></p></div>
+    </div>
+  </section>
+  <section id="docs" class="block" aria-labelledby="docs-h">
+    <div class="head"><h2 id="docs-h">Read more</h2></div>
+    <nav class="bento n3" aria-labelledby="docs-h"><a class="bx glass b-guide" href="guide.html"><h3>The guide</h3><p>Everything in one page: install, use, configure.</p><span class="art lines" aria-hidden="true"><span>The grammar</span><span>Packages</span><span>Using it</span></span></a><a class="bx glass b-adr" href="adr/index.html"><h3>Decisions</h3><p>1 recorded: what was chosen, and why.</p></a><a class="bx glass b-log" href="changelog.html"><h3>Changelog</h3><p>What changed and why, newest first.</p><span class="art logline"><time>Unreleased</time><span>Website: pranali joins the family list in the footer; the site builder passes ruff.</span></span></a></nav>
+  </section>
+  <section id="family" class="block" aria-labelledby="family-h">
+    <div class="head"><h2 id="family-h">Part of Vayu</h2><p>vyakarana is one of <a href="https://vayu.theyashsawarkar.dev/">Vayu</a>'s tools, a keyboard-driven Arch Linux desktop. Each is its own project; these sit beside it.</p></div>
+    <div class="group glass"><div class="list three-col"><a class="tool" href="https://kosha.theyashsawarkar.dev/"><img src="https://kosha.theyashsawarkar.dev/assets/logo.svg" alt="" width="40" height="40" loading="lazy"><div><b>kosha</b><span>package manager</span></div></a><a class="tool" href="https://nada.theyashsawarkar.dev/"><img src="https://nada.theyashsawarkar.dev/assets/logo.svg" alt="" width="40" height="40" loading="lazy"><div><b>nada</b><span>music player</span></div></a><a class="tool" href="https://drishya.theyashsawarkar.dev/"><img src="https://drishya.theyashsawarkar.dev/assets/logo.svg" alt="" width="40" height="40" loading="lazy"><div><b>drishya</b><span>video player</span></div></a><a class="tool" href="https://darshan.theyashsawarkar.dev/"><img src="https://darshan.theyashsawarkar.dev/assets/logo.svg" alt="" width="40" height="40" loading="lazy"><div><b>darshan</b><span>document viewer</span></div></a><a class="tool" href="https://sangam.theyashsawarkar.dev/"><img src="https://sangam.theyashsawarkar.dev/assets/logo.svg" alt="" width="40" height="40" loading="lazy"><div><b>sangam</b><span>pull requests in the terminal</span></div></a><a class="tool" href="https://narada.theyashsawarkar.dev/"><img src="https://narada.theyashsawarkar.dev/assets/logo.svg" alt="" width="40" height="40" loading="lazy"><div><b>narada</b><span>mail and chat in the terminal</span></div></a><a class="tool" href="https://pattan.theyashsawarkar.dev/"><img src="https://pattan.theyashsawarkar.dev/assets/logo.svg" alt="" width="40" height="40" loading="lazy"><div><b>pattan</b><span>ports and tunnels</span></div></a><a class="tool" href="https://nauka.theyashsawarkar.dev/"><img src="https://nauka.theyashsawarkar.dev/assets/logo.svg" alt="" width="40" height="40" loading="lazy"><div><b>nauka</b><span>Docker in the terminal</span></div></a></div></div>
+  </section>
+</main>
+
+<footer class="signoff">
+  <p class="sig">— Yash</p>
+  <p class="note">Thanks for looking. vyakarana is one of the tools I use every day in Vayu, and it's free and open source: use it on its own, or with the whole desktop.</p>
+  <div class="row">
+    <span class="small">© 2026 · <a href="https://theyashsawarkar.dev/">Yash Sawarkar</a> · part of <a href="https://vayu.theyashsawarkar.dev/">Vayu</a> · MIT licence</span>
+    <nav class="links" aria-label="Project">
+      <a class="fl gh" href="https://github.com/Theyashsawarkar/vyakarana" aria-label="GitHub"><span class="ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span><span class="lb" aria-hidden="true"><span class="t">GitHub</span></span></a>
+      <a class="fl rel" href="https://github.com/Theyashsawarkar/vyakarana/releases" aria-label="Releases"><span class="ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a1 1 0 0 1 .7.3l7.2 7.2a1 1 0 0 1 0 1.4l-8.1 8.1a1 1 0 0 1-1.4 0l-7.2-7.2a1 1 0 0 1-.3-.7Z"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/></svg></span><span class="lb" aria-hidden="true"><span class="t">Releases</span></span></a>
+      <a class="fl bug" href="https://github.com/Theyashsawarkar/vyakarana/issues" aria-label="Report a problem"><span class="ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6.5V5a4 4 0 0 1 8 0v1.5"/><rect x="6" y="6.5" width="12" height="13" rx="6"/><path d="M12 11v8.5M3 12h3M18 12h3M4 7l2.5 1.5M20 7l-2.5 1.5M4 18l2.5-1.5M20 18l-2.5-1.5"/></svg></span><span class="lb" aria-hidden="true"><span class="t">Report a problem</span></span></a>
+    </nav>
+  </div>
+</footer>
+<nav class="dock" aria-label="Sections">
+  <a class="home" href="index.html#top" aria-label="vyakarana, to the top"><img src="assets/logo.svg" alt="" width="34" height="34"></a>
+  <div class="tabs">
+    <a href="#tour"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5Z" fill="currentColor"/></svg><span class="lb">Tour</span></a>
+    <a href="#features"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.4 5 5.4.6-4 3.7 1.1 5.4L12 15.5l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6Z"/></svg><span class="lb">Features</span></a>
+    <a href="#install"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg><span class="lb">Install</span></a>
+    <a href="#docs"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5c3-1.3 6.2-1.3 9.5.8 3.3-2.1 6.5-2.1 9.5-.8v13c-3-1.3-6.2-1.3-9.5.8-3.3-2.1-6.5-2.1-9.5-.8Z"/><path d="M12 6.3v13"/></svg><span class="lb">Docs</span></a>
+    <a href="https://github.com/Theyashsawarkar/vyakarana"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span class="lb">GitHub</span></a>
+  </div>
+</nav>
 </body>
 </html>

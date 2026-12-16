@@ -9,3 +9,22 @@ logo = "assets/logo.svg"
 shloka = "येनाक्षरसमाम्नायमधिगम्य महेश्वरात् ।\nकृत्स्नं व्याकरणं प्रोक्तं तस्मै पाणिनये नमः ॥"
 shloka_meaning = "Salutation to Pāṇini, who received the list of sounds from Maheśvara and set out the whole of grammar."
 shloka_source = "Pāṇinīya Śikṣā 57 (as numbered on sanskritdocuments.org)"
+
+# the home page (scripts/build-site.py): the pitch and three ideas
+lead = "One key grammar for every terminal tool."
+more = "vyākaraṇa is the key grammar Vayu's terminal tools share: vim modes, Space as the leader, a which-key box, a help sheet and a palette, as a Go module for Bubble Tea. pattan, nauka, vaikhari and darshan use it."
+
+[[ideas]]
+title = "Learn it once"
+text = "The same keys mean the same thing in every tool."
+icon = "keys"
+
+[[ideas]]
+title = "Which-key"
+text = "Press Space and a box shows what comes next."
+icon = "eye"
+
+[[ideas]]
+title = "A Go module"
+text = "Add it to any Bubble Tea app."
+icon = "plug"
