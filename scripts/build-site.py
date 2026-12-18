@@ -464,6 +464,10 @@ def home_page(meta, md, changelog, adrs, has_guide_sections, assets):
     ret = meta.get("retired")
     retired = (f'<p class="retired"><span class="dot" aria-hidden="true"></span><span>Retired from Vayu: {inline(ret["why"], link)} '
                f'It still works, and its code stays here for anyone who wants it.</span></p>') if ret else ""
+    early = meta.get("early")     # a tool still early in development (site.toml [early] why): said plainly, up front
+    if early and not ret:
+        retired = (f'<p class="retired early"><span class="dot" aria-hidden="true"></span><span>Early in development: '
+                   f'{inline(early["why"], link)}</span></p>')
     cta = (f'<a class="btn primary" href="{home(ret["by"])}">Use {esc(ret.get("by_name", ret["by"]))} instead</a><a class="btn" href="#install">Install {esc(name)} anyway</a>'
            if ret else
            f'<a class="btn primary" href="#install">Install {esc(name)}</a>'

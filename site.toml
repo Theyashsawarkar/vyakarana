@@ -31,8 +31,8 @@ icon = "plug"
 
 # the tour on the home page (made by ~/dotfiles/tour: make.sh vyakarana /home/yash/.cache/vayu-tours/wt-pub/vyakarana); times in seconds
 [tour]
-len = 56
-label = "A 56 second tour of vyakarana: vim moves, everywhere, space is the leader, every key, one sheet, the palette"
+len = 34
+label = "A 34 second tour of vyakarana: vim moves, everywhere, space is the leader, every key, one sheet, the palette"
 
 [[tour.chapters]]
 t = 0
@@ -40,26 +40,26 @@ name = "vyakarana"
 keys = []
 
 [[tour.chapters]]
-t = 5.0
+t = 5.8
 name = "Vim moves, everywhere"
 keys = ["j", "k"]
 
 [[tour.chapters]]
-t = 16.0
+t = 13.6
 name = "Space is the leader"
 keys = ["Space"]
 
 [[tour.chapters]]
-t = 27.1
+t = 18.1
 name = "Every key, one sheet"
 keys = ["?"]
 
 [[tour.chapters]]
-t = 40.3
+t = 23.3
 name = "The palette"
 keys = ["Space", "Space"]
 
 [[tour.chapters]]
-t = 51.8
+t = 29.4
 name = "Install"
 keys = []
